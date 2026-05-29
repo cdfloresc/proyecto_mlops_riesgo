@@ -1,0 +1,42 @@
+# Entornos virtuales locales de Python
+venv/
+.venv/
+env/
+ENV/
+dist/
+build/
+
+# Archivos de configuración y variables sensibles
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Caché de Python y compilados
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Base de datos local SQLite de desarrollo
+*.db
+*.db-journal
+backend/local_development.db
+
+# Logs
+*.log
+backend/ml/reports/*.png  # Opcional, pero las imágenes se pueden subir si el usuario las quiere en su repo de Git para verlas, aunque se suelen ignorar si son dinámicas. Como el usuario me pidió incluirlas, no las ignoraremos en su totalidad, pero podemos dejarlas. No las ignoremos si quiere verlas en GitHub.
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Frontend (Boilerplate general por si acaso, aunque Next.js tiene su .gitignore propio)
+frontend/node_modules/
+frontend/.next/
+frontend/out/

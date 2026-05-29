@@ -1,0 +1,58 @@
+# =====================================================================
+# GITHUB ACTIONS WORKFLOW - INTEGRACIÓN CONTINUA (CI)
+# Proyecto: Sistema de Predicción de Riesgo Académico Estudiantil
+# Calidad: Empresarial / MLOps en Producción
+# =====================================================================
+
+name: MLOps Backend Continuous Integration
+
+# Eventos que disparan el pipeline
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  run-tests:
+    name: Build and Run Pytest Suite
+    runs-on: ubuntu-latest
+
+    services:
+      # Nota: No requerimos un servicio de PostgreSQL activo en GitHub Actions
+      # porque la suite de test_api.py está aislada e inyecta SQLite en memoria (:memory:).
+      # Esto optimiza el tiempo de ejecución del runner de GitHub.
+
+    steps:
+      # 1. Descarga del código fuente del repositorio
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      # 2. Configuración del runtime de Python
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+          cache: "pip" # Habilita caché de pip para acelerar futuras construcciones
+
+      # 3. Instalación de dependencias del sistema requeridas para compilar psycopg2
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpq-dev gcc
+
+      # 4. Instalación de requerimientos de Python en el entorno virtual del runner
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      # 5. Ejecución de la suite de pruebas unitarias y de integración
+      # Se define PYTHONPATH como la raíz del backend para evitar errores de importación en el runner
+      - name: Execute pytest suite
+        env:
+          DATABASE_URL: "sqlite:///:memory:"  # Asegura que use SQLite si el backend lee del entorno
+        run: |
+          pytest backend/tests/ -v

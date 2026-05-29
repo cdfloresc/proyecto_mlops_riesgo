@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  # Servicio 1: Base de Datos Relacional PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: mlops_postgres_db
+    restart: always
+    environment:
+      - POSTGRES_USER=usuario
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=db_riesgo
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U usuario -d db_riesgo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Servicio 2: API de Inferencia y Modelo de Machine Learning (FastAPI)
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mlops_fastapi_api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy  # Asegura que la API espere a que la BD esté saludable antes de arrancar
+    environment:
+      - DATABASE_URL=postgresql://usuario:password@db:5432/db_riesgo
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,32 @@
+# Exclusiones de Docker para evitar subir archivos locales innecesarios o sensibles
+
+# Entornos virtuales locales
+venv/
+.venv/
+env/
+ENV/
+
+# Variables de entorno locales (sensibles)
+.env
+
+# Archivos de caché de Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Archivos temporales o de bases de datos de desarrollo
+*.db
+*.db-journal
+local_development.db
+
+# Configuración del control de versiones
+.git
+.gitignore
+.gitattributes
+.github/
+
+# Archivos de logs y tests
+*.log
+.pytest_cache/
+tests/
